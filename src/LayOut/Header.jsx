@@ -15,9 +15,8 @@ function Header({ toggleSidebar }) {
   };
 
   const notifications = [
-    { id: 1, message: "New message received", isNew: true },
-    { id: 2, message: "Your order is shipped", isNew: false },
-    { id: 3, message: "New comment on post", isNew: true },
+    { id: 1, message: "No message received", isNew: true },
+ 
   ];
 
   const hasNewNotifications = notifications.some((n) => n.isNew);

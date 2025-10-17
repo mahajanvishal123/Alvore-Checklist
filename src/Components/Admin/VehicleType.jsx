@@ -200,10 +200,10 @@ const ManageVehicle = () => {
             <th>#</th>
             <th>Vehicle Type</th>
             <th>Description</th>
-            <th>Brand</th>
+            {/* <th>Brand</th>
             <th>Model</th>
             <th>Color</th>
-            <th>Year</th>
+            <th>Year</th> */}
             {(EditVehicleTypePermission || DeleteVehicleTypePermission) && <th>Actions</th>}
           </tr>
         </thead>
@@ -213,10 +213,10 @@ const ManageVehicle = () => {
               <td>{index + 1}</td>
               <td>{v.vehicleType}</td>
               <td>{v.description || "-"}</td>
-              <td>{v.brand}</td>
+              {/* <td>{v.brand}</td>
               <td>{v.model}</td>
               <td>{v.color}</td>
-              <td>{v.year}</td>
+              <td>{v.year}</td> */}
               {(EditVehicleTypePermission || DeleteVehicleTypePermission) && (
                 <td>
                   {EditVehicleTypePermission && <Button size="sm" variant="outline-primary" onClick={() => handleEdit(v)}>                              <i className="fas fa-edit me-1"></i>Edit
