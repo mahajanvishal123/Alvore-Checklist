@@ -107,14 +107,16 @@ const handleSave = (e) => {
           <Table striped bordered hover responsive className="align-middle text-center">
             <thead>
               <tr>
-                <th>Company Name</th>
+                <th># </th>
+                 <th>Company Name</th>
                 {(EditPermission || DeletePermission) && <th>Actions</th>}
               </tr>
             </thead>
             <tbody>
-              {insurances?.map((item) => (
+              {insurances?.map((item,index) => (
                 <tr key={item._id}>
-                  <td>{item.companyName}</td>
+                  <td>{index+1}</td>
+                   <td>{item.companyName}</td>
                   {(EditPermission || DeletePermission) && (
                     <td>
                       {EditPermission && (

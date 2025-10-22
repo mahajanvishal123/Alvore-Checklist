@@ -267,7 +267,7 @@ const handleEdit = (index) => {
         </Form.Group>
 
         {/* Date of Birth */}
-        <Form.Group className="mb-3 col-md-6">
+        {/* <Form.Group className="mb-3 col-md-6">
           <Form.Label>Date of Birth *</Form.Label>
           <Form.Control
             type="date"
@@ -276,7 +276,7 @@ const handleEdit = (index) => {
             onChange={handleChange}
             required
           />
-        </Form.Group>
+        </Form.Group> */}
 
         {/* Contact Number */}
         <Form.Group className="mb-3 col-md-6">
@@ -292,7 +292,7 @@ const handleEdit = (index) => {
         </Form.Group>
 
         {/* Address */}
-        <Form.Group className="mb-3 col-md-12">
+        {/* <Form.Group className="mb-3 col-md-12">
           <Form.Label>Address *</Form.Label>
           <Form.Control
             as="textarea"
@@ -303,7 +303,7 @@ const handleEdit = (index) => {
             placeholder="Enter full address"
             required
           />
-        </Form.Group>
+        </Form.Group> */}
 
         {/* Username */}
         <Form.Group className="mb-3 col-md-6">
@@ -446,7 +446,7 @@ const handleEdit = (index) => {
 
         {/* Profile Image */}
         <Form.Group className="mb-3 col-md-6">
-          <Form.Label>Profile Image</Form.Label>
+          <Form.Label>License Image</Form.Label>
           <Form.Control
             type="file"
             name="profileimage"
@@ -494,10 +494,10 @@ const handleEdit = (index) => {
           <thead className="table-dark">
             <tr>
               <th>#</th>
-              <th>Profile</th>
+              <th>License Image</th>
               <th>Name</th>
               <th>Username</th>
-              <th>DOB</th>
+           
               <th>License No</th>
               <th>Contact</th>
               <th>Route</th>
@@ -522,7 +522,7 @@ const handleEdit = (index) => {
                 </td>
                 <td>{drv.firstname} {drv.lastname}</td>
                 <td>{drv.username}</td>
-                <td>{drv.dateOfBirth}</td>
+              
                 <td>{drv.licenseNumber}</td>
                 <td>{drv.phone}</td>
                 <td>{drv.route?.routeNumber}</td>

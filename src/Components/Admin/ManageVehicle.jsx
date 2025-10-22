@@ -116,11 +116,11 @@ const ManageVehicle = () => {
   ...vehicle,
   uploadInsurance: null,
   vehicleCard: null,
-  brand: vehicle.brand || "",
-  model: vehicle.model || "",
-  year: vehicle.year || "", 
-  plateNumber: vehicle.plateNumber || "",
-  vin: vehicle.vin || "",
+  brand: vehicle.vehicleType.brand || "",
+  model: vehicle.vehicleType.model || "",
+  year: vehicle.vehicleType.year || "", 
+  plateNumber: vehicle.vehicleType.plateNumber || "",
+  vin: vehicle.vehicleType.vin || "",
   policyNumber: vehicle.policyNumber || "",
   branchCode: vehicle.branchCode?._id || "",
   vehicleDivision: vehicle.vehicleDivision?._id || "",
@@ -320,7 +320,7 @@ const handleSubmit = async (e) => {
       </Row>
 
       <Row className="mt-2">
-        <Col md={4}>
+        <Col md={6}>
           <Form.Group controlId="year">
             <Form.Label>Year (Año) <span className="text-danger">*</span></Form.Label>
             <Form.Control
@@ -334,7 +334,7 @@ const handleSubmit = async (e) => {
           </Form.Group>
         </Col>
 
-        <Col md={4}>
+        <Col md={6}>
           <Form.Group controlId="plateNumber">
             <Form.Label>Plate Number <span className="text-danger">*</span></Form.Label>
             <Form.Control
@@ -348,24 +348,12 @@ const handleSubmit = async (e) => {
           </Form.Group>
         </Col>
 
-        <Col md={4}>
-          <Form.Group controlId="vin">
-            <Form.Label>VIN <span className="text-danger">*</span></Form.Label>
-            <Form.Control
-              type="text"
-              name="vin"
-              value={formData.vin}
-              onChange={handleChange}
-              placeholder="Enter VIN"
-              required
-            />
-          </Form.Group>
-        </Col>
+       
       </Row>
 
       {/* Vehicle Division & Insurance */}
       <Row className="mt-2">
-        <Col md={6}>
+        {/* <Col md={6}>
           <Form.Group controlId="vehicleDivision">
             <Form.Label>
               Vehicle Division <span className="text-danger">*</span>
@@ -384,8 +372,20 @@ const handleSubmit = async (e) => {
               ))}
             </Form.Select>
           </Form.Group>
+        </Col> */}
+ <Col md={6}>
+          <Form.Group controlId="vin">
+            <Form.Label>VIN <span className="text-danger">*</span></Form.Label>
+            <Form.Control
+              type="text"
+              name="vin"
+              value={formData.vin}
+              onChange={handleChange}
+              placeholder="Enter VIN"
+              required
+            />
+          </Form.Group>
         </Col>
-
         <Col md={6}>
           <Form.Group controlId="insuranceCompany">
             <Form.Label>
@@ -548,9 +548,10 @@ const handleSubmit = async (e) => {
       <Table striped bordered hover responsive className="vehicle-table mb-0 text-center">
         <thead>
           <tr>
+            <th>#</th>
             <th>Economic Number</th>
             <th>Vehicle Type</th>
-            <th>Vehicle Division</th>
+            {/* <th>Vehicle Division</th> */}
             <th>Branch Code</th>
             <th>Route</th>
             <th>Insurance Company</th>
@@ -564,11 +565,12 @@ const handleSubmit = async (e) => {
               <td colSpan="12" className="text-center">No vehicles found.</td>
             </tr>
           ) : (
-            vehicles.map((v) => (
+            vehicles.map((v,index) => (
               <tr key={v._id}>
+                <td>{index+1}</td>
                 <td>{v.economicNumber}</td>
                 <td>{v.vehicleType?.vehicleType}</td>
-                <td>{v.vehicleDivision?.divisionName}</td>
+                {/* <td>{v.vehicleDivision?.divisionName}</td> */}
                 <td>{v.branchCode?.branchCode || "-"}</td>
                 <td>{v.route?.routeNumber || "-"}</td>
                 <td>{v.insuranceCompany?.companyName}</td>

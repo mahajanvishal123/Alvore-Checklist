@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
     base: './', // ✅ relative paths for Electron,
   server: {
-    host: true  // listen on all network interfaces (0.0.0.0)
+    // host: true 
     // you can also specify a port, e.g. port: 3000
   },
   build: {
