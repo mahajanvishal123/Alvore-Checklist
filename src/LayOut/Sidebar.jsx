@@ -183,8 +183,7 @@ function Sidebar({ isOpen, toggleSidebar }) {
                             width: "35px",
                             height: "35px",
                             
-                          }}
-                        >
+                          }}>
                           <i className="fa-solid fa-car-side" style={{ color: "#fff", fontSize: "16px" }}></i>
                         </div>
 
@@ -195,7 +194,7 @@ function Sidebar({ isOpen, toggleSidebar }) {
                   </li>
                 )
               }
-              {
+              {/* {
                 vehicleDivisionPermission === true && (
                   <li className="menu-item">
                     <NavLink to="vehicledivision" onClick={closeSidebarOnMobile}
@@ -203,8 +202,8 @@ function Sidebar({ isOpen, toggleSidebar }) {
                       <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                         <div
                           style={{
-                            backgroundColor: "#0f766e",  // Teal green background
-                            borderRadius: "40%",         // Rounded shape
+                            backgroundColor: "#0f766e", 
+                            borderRadius: "40%",         
                             padding: "10px",
                             display: "inline-flex",
                             alignItems: "center",
@@ -222,7 +221,7 @@ function Sidebar({ isOpen, toggleSidebar }) {
                     </NavLink>
                   </li>
                 )
-              }
+              } */}
               {
                 insurancePermission === true && (
                   <li className="menu-item">

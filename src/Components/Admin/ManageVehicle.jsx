@@ -110,17 +110,17 @@ const ManageVehicle = () => {
 };
 
   const openModalForEdit = (vehicle) => {
-    console.log("vehicle",vehicle);
+    console.log("edit vehicle",vehicle);
    setFormData({
   ...initialFormData,
   ...vehicle,
   uploadInsurance: null,
   vehicleCard: null,
-  brand: vehicle.vehicleType.brand || "",
-  model: vehicle.vehicleType.model || "",
-  year: vehicle.vehicleType.year || "", 
-  plateNumber: vehicle.vehicleType.plateNumber || "",
-  vin: vehicle.vehicleType.vin || "",
+  brand: vehicle.brand || "",
+  model: vehicle.model || "",
+  year: vehicle.year || "", 
+  plateNumber: vehicle.plateNumber || "",
+  vin: vehicle.vin || "",
   policyNumber: vehicle.policyNumber || "",
   branchCode: vehicle.branchCode?._id || "",
   vehicleDivision: vehicle.vehicleDivision?._id || "",
@@ -353,26 +353,7 @@ const handleSubmit = async (e) => {
 
       {/* Vehicle Division & Insurance */}
       <Row className="mt-2">
-        {/* <Col md={6}>
-          <Form.Group controlId="vehicleDivision">
-            <Form.Label>
-              Vehicle Division <span className="text-danger">*</span>
-            </Form.Label>
-            <Form.Select
-              name="vehicleDivision"
-              onChange={handleChange}
-              value={formData.vehicleDivision}
-              required
-            >
-              <option value="">Select Vehicle Division</option>
-              {divisions.map((div) => (
-                <option key={div._id} value={div._id}>
-                  {div.divisionName}
-                </option>
-              ))}
-            </Form.Select>
-          </Form.Group>
-        </Col> */}
+      
  <Col md={6}>
           <Form.Group controlId="vin">
             <Form.Label>VIN <span className="text-danger">*</span></Form.Label>
@@ -455,30 +436,50 @@ const handleSubmit = async (e) => {
       </Row>
 
       {/* Upload Files */}
-      <Row className="mt-2">
-        <Col md={6}>
-          <Form.Group controlId="uploadInsurance">
-            <Form.Label>Upload Insurance</Form.Label>
-            <Form.Control
-              name="uploadInsurance"
-              type="file"
-              accept=".pdf,.jpg,.jpeg,.png"
-              onChange={handleChange}
-            />
-          </Form.Group>
-        </Col>
-        <Col md={6}>
-          <Form.Group controlId="vehicleCard">
-            <Form.Label>Upload Vehicle Card</Form.Label>
-            <Form.Control
-              name="vehicleCard"
-              type="file"
-              accept=".pdf,.jpg,.jpeg,.png"
-              onChange={handleChange}
-            />
-          </Form.Group>
-        </Col>
-      </Row>
+ {/* Upload Files */}
+<Row className="mt-2">
+  <Col md={6}>
+    <Form.Group controlId="uploadInsurance">
+      <Form.Label>Upload Insurance</Form.Label>
+      <Form.Control
+        name="uploadInsurance"
+        type="file"
+        accept=".pdf" // Only PDF allowed
+        onChange={(e) => {
+          const file = e.target.files[0];
+          if (file && file.type !== "application/pdf") {
+            alert("Please upload only PDF files.");
+            e.target.value = ""; // clear the invalid file
+            return;
+          }
+          handleChange(e); // call your main handler if valid
+        }}
+      />
+    </Form.Group>
+  </Col>
+
+  <Col md={6}>
+    <Form.Group controlId="vehicleCard">
+      <Form.Label>Upload Vehicle Card</Form.Label>
+      <Form.Control
+        name="vehicleCard"
+        type="file"
+        accept=".pdf" // Only PDF allowed
+        onChange={(e) => {
+          const file = e.target.files[0];
+          if (file && file.type !== "application/pdf") {
+            alert("Please upload only PDF files.");
+            e.target.value = ""; // clear invalid file
+            return;
+          }
+          handleChange(e); // call your main handler if valid
+        }}
+      />
+    </Form.Group>
+  </Col>
+</Row>
+
+
 
       {/* Insurance Dates */}
       <Row className="mt-2">
@@ -551,7 +552,7 @@ const handleSubmit = async (e) => {
             <th>#</th>
             <th>Economic Number</th>
             <th>Vehicle Type</th>
-            {/* <th>Vehicle Division</th> */}
+          
             <th>Branch Code</th>
             <th>Route</th>
             <th>Insurance Company</th>
@@ -570,7 +571,7 @@ const handleSubmit = async (e) => {
                 <td>{index+1}</td>
                 <td>{v.economicNumber}</td>
                 <td>{v.vehicleType?.vehicleType}</td>
-                {/* <td>{v.vehicleDivision?.divisionName}</td> */}
+        
                 <td>{v.branchCode?.branchCode || "-"}</td>
                 <td>{v.route?.routeNumber || "-"}</td>
                 <td>{v.insuranceCompany?.companyName}</td>

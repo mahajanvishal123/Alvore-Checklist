@@ -1,13 +1,14 @@
-// UserManagement.js – Final Updated Code with Native Validation & Red Asterisk Fields
+// UserManagement.js – Fixed Update Functionality with Phone Number Validation (No 10-Digit Requirement)
 
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchUsers, deleteUser, createUser, updateUser } from "../../Redux/Slice/UserSlice";
 import { fetchRoles, GetRoleswithPermisssion } from "../../Redux/Slice/Role&PermissionSlice";
-import { Modal, Button } from "react-bootstrap";
+import { Modal, Button, Form, Alert } from "react-bootstrap";
 import {
   showSuccessToast,
   showErrorToast,
+  showWarningToast,
 } from "../../utilities/CustomToast";
 
 const UserManagement = () => {
@@ -21,6 +22,7 @@ const UserManagement = () => {
   const [isEditMode, setIsEditMode] = useState(false);
   const [editUserId, setEditUserId] = useState(null);
   const [validated, setValidated] = useState(false);
+  const [showPhoneWarning, setShowPhoneWarning] = useState(false);
 
   const [formData, setFormData] = useState({
     firstname: "",
@@ -30,6 +32,24 @@ const UserManagement = () => {
     phone: "",
     role: "",
   });
+
+  // Handle phone number input - only allow numbers
+  const handlePhoneChange = (e) => {
+    const value = e.target.value;
+    // Check if the input contains non-numeric characters
+    if (value && /[^0-9]/.test(value)) {
+      // Show warning if non-numeric characters are entered
+      setShowPhoneWarning(true);
+      // Remove any non-numeric characters
+      const numericValue = value.replace(/[^0-9]/g, '');
+      setFormData({ ...formData, phone: numericValue });
+      
+      // Hide warning after 3 seconds
+      setTimeout(() => setShowPhoneWarning(false), 3000);
+    } else {
+      setFormData({ ...formData, phone: value });
+    }
+  };
 
   useEffect(() => {
     dispatch(fetchUsers());
@@ -78,6 +98,7 @@ const UserManagement = () => {
     });
     setValidated(false);
     setEditUserId(null);
+    setShowPhoneWarning(false);
   };
 
   const handleEditUser = (user) => {
@@ -86,7 +107,7 @@ const UserManagement = () => {
       lastname: user.lastname,
       username: user.username,
       phone: user.phone.replace(/^\+\d+/, ""),
-      password: "",
+      password: "", // Password is intentionally left blank for security
       role: user.role?._id || "",
     });
     setIsEditMode(true);
@@ -120,20 +141,38 @@ const UserManagement = () => {
     setValidated(true);
 
     try {
+      // Create payload object
+      const payload = {
+        firstname: formData.firstname,
+        lastname: formData.lastname,
+        username: formData.username,
+        phone: formData.phone,
+        role: formData.role,
+      };
+
+      // Only include password if it's provided (for both create and update)
+      if (formData.password) {
+        payload.password = formData.password;
+      }
+
       if (isEditMode) {
-        await dispatch(updateUser({ id: editUserId, formData }));
+        // Fix: Properly structure the payload for update
+        await dispatch(updateUser({ 
+          id: editUserId, 
+          data: payload 
+        }));
         showSuccessToast("User updated successfully!");
       } else {
-        await dispatch(createUser(formData));
+        await dispatch(createUser(payload));
         showSuccessToast("User created successfully!");
       }
       dispatch(fetchUsers());
       handleCloseModal();
-    } catch {
+    } catch (error) {
+      console.error("Error in handleSubmit:", error);
       showErrorToast("Error processing request");
     }
   };
-
 
   return (
     <div className="container-fluid p-3 bg-light">
@@ -219,85 +258,91 @@ const UserManagement = () => {
           <Modal.Title>{isEditMode ? "Edit User" : "Create New User"}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <form onSubmit={handleSubmit}>
-            <Modal.Body>
-              <div className="row g-3">
-                <div className="col-md-6">
-                  <label className="form-label">Username <small className="text-danger">*</small></label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Enter Username"
-                    value={formData.username}
-                    onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="col-md-6">
-                  <label className="form-label">First Name <small className="text-danger">*</small></label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Enter First Name"
-                    value={formData.firstname}
-                    onChange={(e) => setFormData({ ...formData, firstname: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="col-md-6">
-                  <label className="form-label">Last Name <small className="text-danger">*</small></label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="Enter Last Name"
-                    value={formData.lastname}
-                    onChange={(e) => setFormData({ ...formData, lastname: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="col-md-6">
-                  <label className="form-label">Phone <small className="text-danger">*</small></label>
-                  <input
-                    type="tel"
-                    className="form-control"
-                    placeholder="Enter Phone"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    required
-                  />
-                </div>
-
-                <div className="col-md-6">
-                  <label className="form-label">Password <small className="text-danger">*</small></label>
-                  <input
-                    type="password"
-                    className="form-control"
-                    placeholder="Enter Password"
-                    value={formData.password}
-                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    required={!isEditMode}
-                  />
-                </div>
-
-                <div className="col-md-6">
-                  <label className="form-label">Role <small className="text-danger">*</small></label>
-                  <select
-                    className="form-select"
-                    value={formData.role}
-                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    required
-                  >
-                    <option value="">Select Role</option>
-                    {rolesList.map((r) => (
-                      <option key={r._id} value={r._id}>{r.roleName}</option>
-                    ))}
-                  </select>
-                </div>
+          <Form onSubmit={handleSubmit} noValidate validated={validated}>
+            <div className="row g-3">
+              <div className="col-md-6">
+                <Form.Label>Username <small className="text-danger">*</small></Form.Label>
+                <Form.Control
+                  type="text"
+                  placeholder="Enter Username"
+                  value={formData.username}
+                  onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                  required
+                />
               </div>
-            </Modal.Body>
+
+              <div className="col-md-6">
+                <Form.Label>First Name <small className="text-danger">*</small></Form.Label>
+                <Form.Control
+                  type="text"
+                  placeholder="Enter First Name"
+                  value={formData.firstname}
+                  onChange={(e) => setFormData({ ...formData, firstname: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div className="col-md-6">
+                <Form.Label>Last Name <small className="text-danger">*</small></Form.Label>
+                <Form.Control
+                  type="text"
+                  placeholder="Enter Last Name"
+                  value={formData.lastname}
+                  onChange={(e) => setFormData({ ...formData, lastname: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div className="col-md-6">
+                <Form.Label>Phone <small className="text-danger">*</small></Form.Label>
+                <Form.Control
+                  type="tel"
+                  placeholder="Enter Phone Number"
+                  value={formData.phone}
+                  onChange={handlePhoneChange}
+                  pattern="[0-9]*"
+                  inputMode="numeric"
+                  required
+                />
+                <Form.Text className="text-muted">
+                  Only numbers are allowed.
+                </Form.Text>
+                {showPhoneWarning && (
+                  <Alert variant="warning" className="mt-2 py-1">
+                    Only numbers are allowed in the phone field!
+                  </Alert>
+                )}
+              </div>
+
+              <div className="col-md-6">
+                <Form.Label>
+                  Password 
+                  {!isEditMode && <small className="text-danger">*</small>}
+                  {isEditMode && <small className="text-muted">(Leave blank to keep current password)</small>}
+                </Form.Label>
+                <Form.Control
+                  type="password"
+                  placeholder={isEditMode ? "Enter new password (optional)" : "Enter Password"}
+                  value={formData.password}
+                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  required={!isEditMode}
+                />
+              </div>
+
+              <div className="col-md-6">
+                <Form.Label>Role <small className="text-danger">*</small></Form.Label>
+                <Form.Select
+                  value={formData.role}
+                  onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                  required
+                >
+                  <option value="">Select Role</option>
+                  {rolesList.map((r) => (
+                    <option key={r._id} value={r._id}>{r.roleName}</option>
+                  ))}
+                </Form.Select>
+              </div>
+            </div>
             <Modal.Footer>
               <Button variant="secondary" onClick={handleCloseModal}>
                 Cancel
@@ -306,8 +351,7 @@ const UserManagement = () => {
                 {isEditMode ? "Update User" : "Create User"}
               </Button>
             </Modal.Footer>
-          </form>
-
+          </Form>
         </Modal.Body>
       </Modal>
     </div>

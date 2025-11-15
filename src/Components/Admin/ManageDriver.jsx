@@ -27,7 +27,7 @@ const ManageDriver = () => {
   const initialDriverData = {
     firstname: "",
     lastname: "",
-    middleName:"",
+    middlename:"",
     dateOfBirth: "",
     Address: "",
     licenseIssueDate: "",
@@ -246,8 +246,8 @@ const handleEdit = (index) => {
           <Form.Label>Middle Name</Form.Label>
           <Form.Control
             type="text"
-            name="middleName"
-            value={driverData.middleName}
+            name="middlename"
+            value={driverData.middlename}
             onChange={handleChange}
             placeholder="Enter middle name (optional)"
           />
@@ -282,7 +282,7 @@ const handleEdit = (index) => {
         <Form.Group className="mb-3 col-md-6">
           <Form.Label>Contact Number *</Form.Label>
           <Form.Control
-            type="text"
+            type="number"
             name="phone"
             value={driverData.phone}
             onChange={handleChange}
